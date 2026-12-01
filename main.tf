@@ -235,23 +235,6 @@ output "instance_fqdns" {
   ]
 }
 
-# Autonomous Database Lite (Always Free - 1 ECPU + 20GB)
-resource "oci_database_autonomous_database" "adb" {
-  compartment_id = var.tenancy_ocid
-  db_name        = "adb"
-  admin_password = var.adb_admin_password
-  compute_model  = "ECPU"
-  compute_count  = 1
-  db_workload    = "OLTP"
-  is_free_tier   = true
-  display_name   = "adb-lite"
-  freeform_tags  = local.tags
-}
-
-output "adb_connection_strings" {
-  value     = oci_database_autonomous_database.adb.connection_strings
-  sensitive = true
-}
 
 # # Ampere A1 Instance (Always Free - 2 OCPU, 12GB RAM)
 # data "oci_core_images" "ampere_os_image" {

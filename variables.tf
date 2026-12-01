@@ -25,12 +25,6 @@ variable "region" {
   default     = "ap-osaka-1"
 }
 
-variable "adb_admin_password" {
-  description = "Autonomous Database admin password (12-30 chars, must include 1 uppercase, 1 lowercase, 1 number, 1 special char)"
-  type        = string
-  sensitive   = true
-}
-
 variable "ubuntu_image_ocid" {
   description = "Pinned OCID of Canonical Ubuntu 26.04 Minimal image for VM.Standard.E2.1.Micro in ap-osaka-1. Prevents instance recreation when OCI publishes new images. Bump intentionally via PR when upgrading."
   type        = string
