@@ -1,4 +1,4 @@
 [tools]
-oci = "3.97.1"
+oci = "3.99.1"
 prek = "0.5.12"
 terraform = "1.17.3"
